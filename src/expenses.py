@@ -21,3 +21,14 @@ def add_expense(amount, category, note):
             "category": category,
             "note": note,
         })
+
+
+def load_expenses():
+    if not os.path.exists(CSV_PATH):
+        print("No expenses found.")
+        return
+
+    with open(CSV_PATH, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for i, row in enumerate(reader, start=1):
+            print(f"{i}. {row['date']} | {row['category']} | {row['note']} | {row['amount']}")
