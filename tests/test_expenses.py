@@ -51,8 +51,6 @@ class TestLoadExpenses(unittest.TestCase):
         add_expense(5.0, "Transport", "Taxi")
         add_expense(20.0, "Food", "Lunch")
 
-        with open(self.csv_path, newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            rows = list(reader)
+        rows = load_expenses()
 
         self.assertEqual(len(rows), 3)
