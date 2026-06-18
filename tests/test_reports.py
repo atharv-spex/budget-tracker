@@ -30,7 +30,8 @@ class TestMonthlySummary(unittest.TestCase):
         add_expense(3.0, "Transport", "Bus")
 
         with patch("src.reports.print") as mock_print:
-            monthly_summary()
+            with patch("src.reports.get_usd_rate", return_value=0.74):
+                monthly_summary()
 
         mock_print.assert_has_calls([
             call("Food: $30.00"),

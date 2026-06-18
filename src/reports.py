@@ -1,4 +1,5 @@
 from src.expenses import load_expenses
+from src.currency import get_usd_rate
 
 
 def monthly_summary():
@@ -20,3 +21,10 @@ def monthly_summary():
         grand_total += total
 
     print(f"Grand Total: ${grand_total:.2f}")
+
+    try:
+        rate = get_usd_rate()
+        usd_total = grand_total * rate
+        print(f"USD Total (SGD → USD): ${usd_total:.2f} (rate: {rate:.4f})")
+    except Exception as e:
+        print(f"USD conversion unavailable: {e}")
